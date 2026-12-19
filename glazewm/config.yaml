@@ -1,0 +1,208 @@
+# ─────────────────────────────────────────────────────────────
+#  GlazeWM · Crimson Survey rice
+#  Cheatsheet (Alt = mod key):
+#    Alt + H/J/K/L or arrows     focus left/down/up/right
+#    Alt + Shift + H/J/K/L       move window
+#    Alt + 1..9                  go to workspace
+#    Alt + Shift + 1..9          send window to workspace
+#    Alt + Enter                 terminal
+#    Copilot key                 open Claude
+#    Alt + Shift + Space         float / unfloat window
+#    Alt + F                     fullscreen
+#    Alt + V                     flip split direction
+#    Alt + Ctrl + arrows         resize the focused window
+#    Alt + Shift + Q             close window
+#    Alt + Shift + P             pause tiling (panic button)
+#    Alt + Shift + R             reload this config
+#    Alt + Shift + E             quit GlazeWM
+# ─────────────────────────────────────────────────────────────
+
+general:
+  startup_commands: []
+  shutdown_commands: []
+  config_reload_commands: []
+  focus_follows_cursor: false
+  toggle_workspace_on_refocus: false
+  cursor_jump:
+    enabled: true
+    trigger: 'monitor_focus'
+  hide_method: 'cloak'
+  show_all_in_taskbar: false
+
+gaps:
+  scale_with_dpi: true
+  inner_gap: '10px'
+  outer_gap:
+    top: '12px'
+    right: '12px'
+    bottom: '12px'
+    left: '12px'
+
+window_effects:
+  focused_window:
+    border:
+      enabled: true
+      color: '#d71921'
+    hide_title_bar:
+      enabled: false
+    corner_style:
+      enabled: true
+      style: 'rounded'
+    transparency:
+      enabled: false
+      opacity: '100%'
+  other_windows:
+    border:
+      enabled: true
+      color: '#1a1a1a'
+    hide_title_bar:
+      enabled: false
+    corner_style:
+      enabled: true
+      style: 'rounded'
+    transparency:
+      enabled: false
+      opacity: '100%'
+
+window_behavior:
+  initial_state: 'tiling'
+  state_defaults:
+    floating:
+      centered: true
+      shown_on_top: false
+    fullscreen:
+      maximized: true
+      shown_on_top: false
+
+workspaces:
+  - name: '1'
+    display_name: '1 '
+  - name: '2'
+    display_name: '2 '
+  - name: '3'
+    display_name: '3 󰈹'
+  - name: '4'
+    display_name: '4 󰻞'
+  - name: '5'
+  - name: '6'
+  - name: '7'
+  - name: '8'
+  - name: '9'
+
+window_rules:
+  - commands: ['ignore']
+    match:
+      - window_process: { equals: 'zebar' }
+      - window_process: { regex: 'Lively.*' }
+      - window_process: { equals: 'Rainmeter' }
+      - window_title: { regex: '[Pp]icture.in.[Pp]icture' }
+        window_class: { regex: 'Chrome_WidgetWin_1|MozillaDialogClass' }
+      - window_process: { equals: 'PowerToys' }
+
+  # Heavy / multi-window apps behave better floating
+  - commands: ['set-floating --centered']
+    match:
+      - window_process: { regex: 'Fusion360|Photoshop|HD-Player|BlueStacks.*|Taskmgr|Cura|RoboDK|Bambu.*|Inkscape|LTspice|Thonny' }
+      - window_class: { equals: '#32770' }   # standard Windows dialogs
+      - window_title: { regex: '^(Open|Save As|Save|Properties|Settings)$' }
+
+# No binding modes: a hidden "resize mode" used to swallow plain H/J/K/L while typing.
+binding_modes: []
+
+keybindings:
+  - commands: ['focus --direction left']
+    bindings: ['alt+h', 'alt+left']
+  - commands: ['focus --direction right']
+    bindings: ['alt+l', 'alt+right']
+  - commands: ['focus --direction up']
+    bindings: ['alt+k', 'alt+up']
+  - commands: ['focus --direction down']
+    bindings: ['alt+j', 'alt+down']
+
+  - commands: ['move --direction left']
+    bindings: ['alt+shift+h', 'alt+shift+left']
+  - commands: ['move --direction right']
+    bindings: ['alt+shift+l', 'alt+shift+right']
+  - commands: ['move --direction up']
+    bindings: ['alt+shift+k', 'alt+shift+up']
+  - commands: ['move --direction down']
+    bindings: ['alt+shift+j', 'alt+shift+down']
+
+  # direct resizing (no mode to get stuck in)
+  - commands: ['resize --width -3%']
+    bindings: ['alt+ctrl+left']
+  - commands: ['resize --width +3%']
+    bindings: ['alt+ctrl+right']
+  - commands: ['resize --height +3%']
+    bindings: ['alt+ctrl+up']
+  - commands: ['resize --height -3%']
+    bindings: ['alt+ctrl+down']
+  - commands: ['wm-toggle-pause']
+    bindings: ['alt+shift+p']
+  - commands: ['toggle-tiling-direction']
+    bindings: ['alt+v']
+  - commands: ['toggle-floating --centered']
+    bindings: ['alt+shift+space']
+  - commands: ['toggle-tiling']
+    bindings: ['alt+t']
+  - commands: ['toggle-fullscreen']
+    bindings: ['alt+f']
+  - commands: ['toggle-minimized']
+    bindings: ['alt+m']
+  - commands: ['close']
+    bindings: ['alt+shift+q']
+  - commands: ['wm-exit']
+    bindings: ['alt+shift+e']
+  - commands: ['wm-reload-config']
+    bindings: ['alt+shift+r']
+  - commands: ['wm-redraw']
+    bindings: ['alt+shift+w']
+  - commands: ['shell-exec wt']
+    bindings: ['alt+enter']
+
+  # Copilot key (sends Win+Shift+F23) -> open / focus Claude
+  - commands: ['shell-exec explorer.exe shell:AppsFolder\Claude_pzs8sxrjxfjjc!Claude']
+    bindings: ['lwin+lshift+f23']
+
+  - commands: ['focus --next-active-workspace']
+    bindings: ['alt+s']
+  - commands: ['focus --prev-active-workspace']
+    bindings: ['alt+a']
+
+  - commands: ['focus --workspace 1']
+    bindings: ['alt+1']
+  - commands: ['focus --workspace 2']
+    bindings: ['alt+2']
+  - commands: ['focus --workspace 3']
+    bindings: ['alt+3']
+  - commands: ['focus --workspace 4']
+    bindings: ['alt+4']
+  - commands: ['focus --workspace 5']
+    bindings: ['alt+5']
+  - commands: ['focus --workspace 6']
+    bindings: ['alt+6']
+  - commands: ['focus --workspace 7']
+    bindings: ['alt+7']
+  - commands: ['focus --workspace 8']
+    bindings: ['alt+8']
+  - commands: ['focus --workspace 9']
+    bindings: ['alt+9']
+
+  - commands: ['move --workspace 1', 'focus --workspace 1']
+    bindings: ['alt+shift+1']
+  - commands: ['move --workspace 2', 'focus --workspace 2']
+    bindings: ['alt+shift+2']
+  - commands: ['move --workspace 3', 'focus --workspace 3']
+    bindings: ['alt+shift+3']
+  - commands: ['move --workspace 4', 'focus --workspace 4']
+    bindings: ['alt+shift+4']
+  - commands: ['move --workspace 5', 'focus --workspace 5']
+    bindings: ['alt+shift+5']
+  - commands: ['move --workspace 6', 'focus --workspace 6']
+    bindings: ['alt+shift+6']
+  - commands: ['move --workspace 7', 'focus --workspace 7']
+    bindings: ['alt+shift+7']
+  - commands: ['move --workspace 8', 'focus --workspace 8']
+    bindings: ['alt+shift+8']
+  - commands: ['move --workspace 9', 'focus --workspace 9']
+    bindings: ['alt+shift+9']
